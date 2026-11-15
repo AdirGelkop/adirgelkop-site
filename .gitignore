@@ -16,3 +16,6 @@ cdk.out/
 .terraform/
 *.tfstate*
 .env*
+
+# Local screenshots
+screenshots/

@@ -3,7 +3,10 @@
 Personal site of Adir Gelkop. Static HTML + CSS, with no build step.
 
 - `site/`: everything that gets deployed
-- `SPEC.md`: decisions and content spec
+- `SPEC.md`: content and design decisions
+- `docs/DEPLOYMENT.md`: what is deployed on AWS, what it costs, and how to update the site
+
+Live: https://adirgelkop.com
 
 ## Local preview
 
@@ -13,6 +16,7 @@ python3 -m http.server 4321 --directory site
 
 Then open http://localhost:4321
 
-## Deployment
+## Hosting at a glance
 
-Planned: AWS S3 (private) + CloudFront (flat-rate Free plan) + Route 53. Not set up yet.
+S3 (private) → CloudFront (flat-rate **Free** plan, $0/month) → Route 53 DNS (attached to the plan) → adirgelkop.com.
+Domain registration stays at GoDaddy. Full details are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
