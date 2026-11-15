@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Saved chat transcript from claude.ai (personal, not part of the site)
+*Claude.html
+*Claude_files/
+
+# Old Base44 content extract (obsolete brand; kept locally only)
+content/
+
+# Future IaC / tooling
+node_modules/
+cdk.out/
+.terraform/
+*.tfstate*
+.env*
