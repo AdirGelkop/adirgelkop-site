@@ -1,0 +1,9 @@
+{
+  "app": "python3 app.py",
+  "context": {
+    "domainName": "adirgelkop.com",
+    "hostedZoneId": "FILL_ME",
+    "githubRepo": "AdirGelkop/adirgelkop-site",
+    "githubBranch": "main"
+  }
+}

@@ -7,7 +7,7 @@
 - Structure: a single page. No per-project links.
 - Stack: plain static HTML + CSS in `site/`, with no build step or framework. For a single page this is the simplest option to host and maintain, and the files upload straight to S3.
 - Not included: "Now" line, email.
-- Deployment: live at https://adirgelkop.com on AWS (S3 + CloudFront Free plan + Route 53). See docs/DEPLOYMENT.md.
+- Deployment: live at https://adirgelkop.com on AWS (S3 + CloudFront Free plan + Route 53), defined in CDK (`infra/`) and deployed by GitHub Actions. See docs/DEPLOYMENT.md.
 
 ## Page (site/index.html)
 1. **Hero:** eyebrow "Solutions Architect & Pre-Sales Engineer" → name → accent rule → **Build. Lead. Scale.** → subline → profile links.
