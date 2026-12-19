@@ -4,6 +4,7 @@
     "domainName": "adirgelkop.com",
     "hostedZoneId": "Z0886382Z0I1GQFYC4DC",
     "githubRepo": "AdirGelkop/adirgelkop-site",
-    "githubBranch": "main"
+    "githubBranch": "main",
+    "githubSubPrefix": "repo:AdirGelkop@168741201/adirgelkop-site@1459113379"
   }
 }

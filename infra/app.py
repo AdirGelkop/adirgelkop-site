@@ -6,6 +6,8 @@ Context values (cdk.json, or -c key=value on the command line):
   hostedZoneId           ID of the existing Route 53 public hosted zone (not a secret)
   githubRepo             owner/name of the repo allowed to deploy
   githubBranch           branch allowed to deploy
+  githubSubPrefix        optional: OIDC sub claim prefix, for repos that use GitHub's immutable subjects
+                         (gh api repos/<owner>/<repo>/actions/oidc/customization/sub -> sub_claim_prefix)
   budgetEmail            optional: creates a zero-spend budget that emails this address
   githubOidcProviderArn  optional: reuse an existing GitHub OIDC provider in the account
 """
@@ -32,6 +34,7 @@ SiteStack(
     hosted_zone_id=ctx("hostedZoneId"),
     github_repo=ctx("githubRepo"),
     github_branch=ctx("githubBranch"),
+    github_sub_prefix=ctx("githubSubPrefix", required=False),
     budget_email=ctx("budgetEmail", required=False),
     github_oidc_provider_arn=ctx("githubOidcProviderArn", required=False),
     # CloudFront certificates and CLOUDFRONT-scope WAF must live in us-east-1.
