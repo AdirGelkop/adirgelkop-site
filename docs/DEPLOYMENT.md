@@ -100,7 +100,7 @@ The site is down for roughly 15 to 30 minutes, between step 4 and step 8.
 **Cut over (site down)**
 4. CloudFront console → old distribution → **Manage plan → Cancel plan**. Free plans cancel immediately. This releases the hosted zone, and a distribution can't be deleted while it's in a plan.
 5. Old distribution → **Edit** → remove both alternate domain names → Save. A domain can be on only one distribution.
-6. Route 53 → zone → delete the 4 ALIAS records (A and AAAA for apex and `www`) and the old ACM validation CNAME. Keep NS and SOA.
+6. Route 53 → zone → delete the 4 ALIAS records (A and AAAA for apex and `www`) and both old ACM validation CNAMEs (`_…adirgelkop.com` and `_…www.adirgelkop.com`), otherwise the new certificate cannot create them. Keep NS and SOA.
 7. `cdk deploy -c budgetEmail=you@example.com`. Takes about 10 to 20 minutes (certificate + distribution).
 8. Add the three repository variables from the outputs, then Actions → **Deploy site** → Run workflow. Check with `curl -I https://adirgelkop.com`.
 
