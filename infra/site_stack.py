@@ -35,12 +35,16 @@ class SiteStack(Stack):
         hosted_zone_id: str,
         github_repo: str,
         github_branch: str,
+        github_sub_prefix: str | None = None,
         budget_email: str | None = None,
         github_oidc_provider_arn: str | None = None,
         **kwargs,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
         www_name = f"www.{domain_name}"
+        # GitHub's OIDC "sub" claim starts with repo:<owner>/<repo>, or with
+        # repo:<owner>@<owner_id>/<repo>@<repo_id> when the repo uses immutable subjects.
+        sub_prefix = github_sub_prefix or f"repo:{github_repo}"
 
         # DNS: reuse the existing zone so the nameservers at GoDaddy stay the same.
         zone = route53.PublicHostedZone.from_public_hosted_zone_attributes(
@@ -153,7 +157,7 @@ class SiteStack(Stack):
                 conditions={
                     "StringEquals": {
                         "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-                        "token.actions.githubusercontent.com:sub": f"repo:{github_repo}:ref:refs/heads/{github_branch}",
+                        "token.actions.githubusercontent.com:sub": f"{sub_prefix}:ref:refs/heads/{github_branch}",
                     }
                 },
             ),

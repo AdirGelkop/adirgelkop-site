@@ -28,7 +28,7 @@ GitHub Actions ──OIDC──▶ IAM deploy role (this repo, main only)
 | Pricing plan | `AWS::PricingPlanManager::Subscription`, tier `FREE` | Attaches the distribution, the web ACL and the Route 53 zone to the Free plan. |
 | ACM | certificate for apex + `www` | DNS-validated in the zone. Auto-renews. |
 | Route 53 | A + AAAA ALIAS records for apex and `www` | The hosted zone itself is **not** created by the stack. It is imported by ID (`hostedZoneId` in `infra/cdk.json`) so the nameservers at GoDaddy never change. |
-| IAM | GitHub OIDC provider + deploy role | The role trusts only `repo:AdirGelkop/adirgelkop-site:ref:refs/heads/main`, for 1 hour max. It can only list/put/delete objects in the site bucket and create invalidations on this distribution. |
+| IAM | GitHub OIDC provider + deploy role | The role trusts only the `main` branch of this repo, for 1 hour max. The repo uses GitHub's immutable OIDC subjects, so the trusted `sub` is `repo:AdirGelkop@168741201/adirgelkop-site@1459113379:ref:refs/heads/main` (`githubSubPrefix` in `infra/cdk.json`). It can only list/put/delete objects in the site bucket and create invalidations on this distribution. |
 | Budgets | `adirgelkop-zero-spend` (optional) | Created when you pass `-c budgetEmail=...`. Emails on the first cent of actual spend. |
 | GoDaddy | domain registration (outside AWS) | ₪80/year, renews 2028-08-07. Nameservers point to Route 53 (below). DNSSEC is off. |
 
@@ -108,6 +108,8 @@ The site is down for roughly 15 to 30 minutes, between step 4 and step 8.
 9. Disable, then delete the old distribution. Empty and delete the old bucket `adirgelkop-site`. Delete the old web ACL and the old certificate if the console created them. Delete `My Zero-Spend Budget` if you passed `budgetEmail`.
 
 ## Gotchas learned
+
+- The first GitHub Actions deploy failed with `Not authorized to perform sts:AssumeRoleWithWebIdentity`. The repo uses GitHub's immutable OIDC subjects (`repo:<owner>@<id>/<repo>@<id>:...`), not the classic `repo:<owner>/<repo>:...` that most guides show. `gh api repos/<owner>/<repo>/actions/oidc/customization/sub` shows the real prefix.
 
 - After a DNS change, browsers or resolvers that cached the old GoDaddy A record (TTL 1h) can still show the old "Launching Soon" page for up to an hour, even though Route 53 and CloudFront are already correct. Test with `curl -I https://adirgelkop.com` or a private window.
 - Route 53 shows names with a trailing dot (`adirgelkop.com.`). That's the fully-qualified form, and it's normal.
