@@ -2,7 +2,7 @@
   "app": "python3 app.py",
   "context": {
     "domainName": "adirgelkop.com",
-    "hostedZoneId": "FILL_ME",
+    "hostedZoneId": "Z0886382Z0I1GQFYC4DC",
     "githubRepo": "AdirGelkop/adirgelkop-site",
     "githubBranch": "main"
   }
